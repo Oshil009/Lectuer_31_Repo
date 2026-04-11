@@ -1,105 +1,626 @@
-hr {
-    margin: 20px 0;
-    border: 0px;
-    border-top: 1px solid #e5e7eb;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+/* ========== TOKENS ========== */
+:root {
+    --text:        #5c5468;
+    --text-h:      #1a1625;
+    --text-muted:  #9590a0;
+    --bg:          #faf9f7;
+    --surface:     #ffffff;
+    --surface-2:   #f5f3ef;
+    --border:      #e8e5e0;
+    --border-focus:#b8a8d8;
+
+    --accent:        #7c5cbf;
+    --accent-hover:  #6a4aad;
+    --accent-soft:   rgba(124, 92, 191, 0.08);
+    --accent-border: rgba(124, 92, 191, 0.25);
+
+    --green:        #3a9e7e;
+    --green-soft:   rgba(58, 158, 126, 0.08);
+    --green-border: rgba(58, 158, 126, 0.25);
+
+    --amber:        #c27f2a;
+    --amber-soft:   rgba(194, 127, 42, 0.1);
+
+    --red:          #c0443c;
+    --red-soft:     rgba(192, 68, 60, 0.08);
+
+    --blue:         #3b82c4;
+    --blue-soft:    rgba(59, 130, 196, 0.08);
+
+    --shadow-card: 0 2px 12px rgba(90, 70, 130, 0.07), 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-btn:  0 1px 4px rgba(0,0,0,0.08);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    --font-body: 'DM Sans', system-ui, sans-serif;
+
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --t:    0.18s;
+
+    font: 400 17px/1.6 var(--font-body);
+    letter-spacing: 0.1px;
+    color: var(--text);
+    background: var(--bg);
+    color-scheme: light dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text:        #9590a0;
+        --text-h:      #f0ecf8;
+        --text-muted:  #5e596a;
+        --bg:          #131118;
+        --surface:     #1c1a24;
+        --surface-2:   #221f2d;
+        --border:      #2e2a3a;
+        --border-focus:#7c5cbf;
+
+        --accent:        #a07fd4;
+        --accent-hover:  #b594df;
+        --accent-soft:   rgba(160, 127, 212, 0.12);
+        --accent-border: rgba(160, 127, 212, 0.3);
+
+        --green:        #4dbf9e;
+        --green-soft:   rgba(77, 191, 158, 0.1);
+        --green-border: rgba(77, 191, 158, 0.28);
+
+        --amber:        #d4956a;
+        --amber-soft:   rgba(212, 149, 106, 0.12);
+
+        --red:          #d97070;
+        --red-soft:     rgba(217, 112, 112, 0.1);
+
+        --blue:         #6aabdf;
+        --blue-soft:    rgba(106, 171, 223, 0.1);
+
+        --shadow-card: 0 2px 16px rgba(0,0,0,0.3), 0 1px 4px rgba(0,0,0,0.2);
+        --shadow-btn:  0 1px 4px rgba(0,0,0,0.25);
+    }
+}
+
+/* ========== RESET ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { background: var(--bg); }
+
+h1, h2, h3 {
+    font-family: var(--font-body);
+    color: var(--text-h);
+    font-weight: 500;
+    letter-spacing: -0.3px;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    letter-spacing: -1px;
+    font-weight: 300;
+    margin: 36px 0 28px;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: clamp(18px, 2.5vw, 22px);
+    line-height: 1.25;
+    margin: 0 0 6px;
+}
+
+p { color: var(--text); }
+
+/* ========== LAYOUT ========== */
+#root {
+    width: 1126px;
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    border-inline: 1px solid var(--border);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* ========== DIVIDER ========== */
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+}
+
+/* ========== TODO WRAPPER ========== */
 .todo-container {
-    max-width: 600px;
-    margin: 40px auto;
-    padding: 20px;
-    background-color: #f9fafb;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    font-family: 'Inter', sans-serif;
+    max-width: 580px;
+    margin: 44px auto;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    font-family: var(--font-body);
+    animation: appear 0.35s var(--ease) both;
 }
 
 .todo-title {
-    text-align: center;
-    color: #1f2937;
-    margin-bottom: 24px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-h);
+    text-align: left;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
+.todo-title::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+}
+
+/* ========== CREATE TODO ========== */
+.create-todo-container {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.todo-input {
+    flex: 1;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font: 15px/1.5 var(--font-body);
+    color: var(--text-h);
+    outline: none;
+    transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease), background var(--t);
+}
+
+.todo-input::placeholder { color: var(--text-muted); }
+
+.todo-input:focus {
+    background: var(--surface);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(124, 92, 191, 0.1);
+}
+
+.btn-add {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 18px;
+    font: 500 14px/1 var(--font-body);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background var(--t) var(--ease), transform var(--t) var(--ease), box-shadow var(--t);
+    box-shadow: var(--shadow-btn);
+    white-space: nowrap;
+}
+
+.btn-add:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(124, 92, 191, 0.3);
+}
+
+.btn-add:active { transform: scale(0.97); }
+
+.btn-add i { font-size: 11px; }
+
+/* ========== TODO LIST ========== */
 .todo-list {
     list-style: none;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
 }
 
 .todo-item {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    border: 1px solid #e5e7eb;
-    transition: all 0.3s ease;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: border-color var(--t) var(--ease), background var(--t) var(--ease), transform var(--t) var(--ease);
+    animation: slideIn 0.25s var(--ease) both;
+}
+
+.todo-item:hover {
+    border-color: var(--border-focus);
+    transform: translateX(2px);
 }
 
 .todo-item.completed {
-    background-color: #f0fdf4;
-    border-color: #bbf7d0;
+    background: var(--green-soft);
+    border-color: var(--green-border);
 }
 
-.todo-item.pending {
-    background-color: #ffffff;
-}
+.todo-item.completed:hover { border-color: var(--green); }
 
+.todo-item.pending { background: var(--surface); }
+
+/* ========== TODO TEXT ========== */
 .todo-text {
     flex: 1;
     font-size: 15px;
-    color: #111827;
+    color: var(--text-h);
     cursor: pointer;
+    transition: color var(--t);
+    line-height: 1.45;
+    text-align: left;
 }
 
 .todo-text.line-through {
     text-decoration: line-through;
-    color: #9ca3af;
+    color: var(--text-muted);
 }
 
+/* ========== EDIT INPUT ========== */
+.edit-input {
+    flex: 1;
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-focus);
+    background: var(--surface);
+    color: var(--text-h);
+    font: 15px/1.5 var(--font-body);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(124, 92, 191, 0.1);
+}
+
+/* ========== BUTTON GROUP ========== */
 .btn-group {
     display: flex;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
 }
 
+/* ========== BUTTONS ========== */
 .btn {
-    border: none;
+    border: 1px solid transparent;
     padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
-    font-weight: 600;
-    font-size: 13px;
-    transition: opacity 0.2s;
+    font: 500 13px/1 var(--font-body);
+    transition: opacity var(--t), transform var(--t) var(--ease), box-shadow var(--t);
+    white-space: nowrap;
+}.btn-logout {
+    top: 20px;
+    right: 20px;
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid rgba(192, 68, 60, 0.2);
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all var(--t) var(--ease);
 }
 
-.btn:hover {
-    opacity: 0.8;
+.btn-logout:hover {
+    background: var(--red);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(192, 68, 60, 0.2);
 }
 
+.btn-logout i {
+    font-size: 14px;
+}
+.logout-container {
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    width: 100%;
+    padding: 20px 0;
+}
+@media (max-width: 640px) {
+    .btn-logout {
+        position: static;
+        margin: 10px auto;
+        width: fit-content;
+    }
+}
+
+.btn:hover { 
+    opacity: 1; 
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.btn:active { transform: scale(0.96); opacity: 1; }
+.btn-edit:hover { background: var(--amber); color: #fff; }
+.btn-delete:hover { background: var(--red); color: #fff; }
+.btn-status:hover { background: var(--blue); color: #fff; }
+.btn-save:hover { background: var(--green); color: #fff; }
 .btn-save {
-    background-color: #059669;
-    color: white;
+    background: var(--green);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 1px 4px rgba(58, 158, 126, 0.2);
 }
 
 .btn-edit {
-    background-color: #fbbf24;
-    color: black;
+    background: var(--amber-soft);
+    color: var(--amber);
+    border-color: rgba(194, 127, 42, 0.2);
 }
 
 .btn-delete {
-    background-color: #ef4444;
-    color: white;
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: rgba(192, 68, 60, 0.15);
 }
 
 .btn-status {
-    background-color: #3b82f6;
-    color: white;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-color: rgba(59, 130, 196, 0.2);
 }
 
-.edit-input {
+/* ========== ANIMATIONS ========== */
+@keyframes appear {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.todo-item:nth-child(1) { animation-delay: 30ms; }
+.todo-item:nth-child(2) { animation-delay: 60ms; }
+.todo-item:nth-child(3) { animation-delay: 90ms; }
+.todo-item:nth-child(4) { animation-delay: 120ms; }
+.todo-item:nth-child(5) { animation-delay: 150ms; }
+.todo-item:nth-child(6) { animation-delay: 180ms; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 640px) {
+    .todo-container {
+        margin: 20px 12px;
+        padding: 18px 16px;
+        border-radius: var(--radius-md);
+    }
+
+    .btn { padding: 5px 9px; font-size: 12px; }
+    .btn-add { padding: 10px 13px; font-size: 13px; }
+    .todo-input { font-size: 14px; }
+
+    .todo-item {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .btn-group {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    color:white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background-color: var(--bg);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    padding: 2.25rem 2rem;
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), #8b5cf6, #06b6d4);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+}
+
+.login-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.1rem;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-header h2 {
+    margin-bottom: 0.3rem;
+}
+
+.login-header p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.login-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: rgba(239, 68, 68, 0.08);
+    border: 1.5px solid rgba(239, 68, 68, 0.28);
+    color: #dc2626;
+    font-size: 0.87rem;
+    margin-bottom: 1.2rem;
+    animation: fadeIn 0.25s ease both;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.login-input-wrapper {
+    position: relative;
+}
+
+.login-input-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    display: flex;
+    pointer-events: none;
+}
+
+.login-input-wrapper .form-control {
+    padding-left: 40px;
+}
+
+.login-forgot {
+    text-align: right;
+    margin-top: -0.4rem;
+}
+
+.login-forgot a {
+    font-size: 0.82rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity var(--transition);
+}
+
+.login-forgot a:hover {
+    opacity: 0.75;
+}
+
+.login-submit {
+    width: 100%;
+    justify-content: center;
+    padding: 13px;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+}
+
+.login-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 1.5rem 0;
+}
+
+.login-divider hr {
     flex: 1;
-    padding: 6px 10px;
-    border-radius: 6px;
-    border: 2px solid #3b82f6;
-    outline: none;
+}
+
+.login-divider span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.login-register {
+    width: 100%;
+    justify-content: center;
+    padding: 11px;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.spin {
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 1.5rem 1.25rem;
+    }
 }

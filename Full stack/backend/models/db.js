@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 mongoose
-  .connect('mongodb://127.0.0.1:27017/todoApp')
+  .connect(process.env.DATABASE_URL)
   .then(() => {
     console.log("DB Ready To Use");
   })

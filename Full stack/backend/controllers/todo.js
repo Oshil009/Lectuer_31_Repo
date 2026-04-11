@@ -1,10 +1,12 @@
 const todoModel = require("../models/todoSchema");
+const userModel = require("../models/userSchema")
 
 const createTodo = async (req, res) => {
     try {
-        const { task } = req.body;
+        const { task, userId } = req.body;
         const newTodo = new todoModel({ task });
         const saved = await newTodo.save();
+        await userModel.findByIdAndUpdate(userId, { $push: { allTodo: saved._id } }, { new: true })
         res.status(201).json({
             success: true,
             message: "new todo has been created",
@@ -21,11 +23,12 @@ const createTodo = async (req, res) => {
 
 const getAllTodos = async (req, res) => {
     try {
-        const todos = await todoModel.find({});
+        const { userId } = req.body;
+        const user = await userModel.findById(userId).populate("allTodo");
         res.status(200).json({
             success: true,
             message: "All todos",
-            result: todos,
+            result: user.allTodo,
         });
     } catch (err) {
         res.status(500).json({
@@ -39,6 +42,8 @@ const getAllTodos = async (req, res) => {
 const deleteTodo = async (req, res) => {
     try {
         const { id } = req.params;
+        const {userId}=req.body;
+        await userModel.findByIdAndUpdate(userId,{$pull:{allTodo:id}},{ new: true })
         await todoModel.findByIdAndDelete(id);
         res.json({
             success: true,
